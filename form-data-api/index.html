@@ -1,0 +1,325 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html class="spectrum spectrum--light spectrum--medium" dir="ltr" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Data API Form</title>
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/lazy-styles.css">
+    <link rel="stylesheet" href="styles/sales-styles.css">
+    <style>
+        body {
+            font-family: adobe-clean, "Adobe Clean", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #ffffff;
+            color: #2c2c2c;
+            margin: 0;
+            padding: 24px 16px;
+        }
+        .form-container.form-data-api-form {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+        .head-container {
+            margin-bottom: 24px;
+        }
+        .head-container .caption {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #2c2c2c;
+        }
+        .head-container .faq-text {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+            color: #4b4b4b;
+        }
+        .link-content {
+            color: #1473e6;
+            text-decoration: underline;
+        }
+        .field-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        @media (max-width: 640px) {
+            .field-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        .field-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .lable-content {
+            font-size: 12px;
+            font-weight: 600;
+            color: #4b4b4b;
+            margin-bottom: 6px;
+        }
+        .lnput-field,
+        .selectors {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px 12px;
+            border: 1px solid #cacaca;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #2c2c2c;
+            background: #ffffff;
+        }
+        .lnput-field:focus,
+        .selectors:focus {
+            outline: none;
+            border-color: #1473e6;
+        }
+        .error-text {
+            color: #d0021b;
+            font-size: 12px;
+            margin-top: 4px;
+            min-height: 16px;
+        }
+        .content-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 14px 0;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #4b4b4b;
+        }
+        .input-checkbox {
+            margin-top: 3px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        .required-checkbox {
+            outline: 2px solid #d0021b;
+        }
+        .button-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .button-content {
+            background: #1473e6;
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 28px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .button-content:hover {
+            background: #0d66d0;
+        }
+        .btn-disable {
+            background: #b3b3b3;
+            cursor: not-allowed;
+        }
+        .success-message {
+            display: none;
+            background: #e6f4ea;
+            border: 1px solid #34a853;
+            color: #137333;
+            padding: 16px;
+            border-radius: 4px;
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <form class="form-container form-data-api-form" name="Form-Data-API-Form" id="form-data-api-form" novalidate>
+        <div class="head-container">
+            <div class="caption">Request access to PDF Form Data API.</div>
+            <div class="faq-text">
+                For technical inquiries, submit a tech support request
+                <a class="link-content" href="https://developer.adobe.com/document-services/pricing/contact/support/">here.</a>
+            </div>
+        </div>
+
+        <div class="field-container">
+            <div class="field-group">
+                <label class="lable-content" for="firstName">First Name</label>
+                <input id="firstName" name="firstName" type="text" maxlength="50" class="lnput-field" />
+                <div class="error-text" id="err-firstName"></div>
+            </div>
+            <div class="field-group">
+                <label class="lable-content" for="lastName">Last Name</label>
+                <input id="lastName" name="lastName" type="text" maxlength="50" class="lnput-field" />
+                <div class="error-text" id="err-lastName"></div>
+            </div>
+        </div>
+
+        <div class="field-container">
+            <div class="field-group">
+                <label class="lable-content" for="business_email">Business Email</label>
+                <input id="business_email" name="business_email" type="email" maxlength="50" class="lnput-field" />
+                <div class="error-text" id="err-business_email"></div>
+            </div>
+            <div class="field-group">
+                <label class="lable-content" for="company_website">Company Website</label>
+                <input id="company_website" name="company_website" type="text" maxlength="50" class="lnput-field" />
+                <div class="error-text" id="err-company_website"></div>
+            </div>
+        </div>
+
+        <div class="field-container">
+            <div class="field-group">
+                <label class="lable-content" for="phone">Phone</label>
+                <input id="phone" name="phone" type="number" maxlength="50" class="lnput-field" />
+                <div class="error-text" id="err-phone"></div>
+            </div>
+            <div class="field-group">
+                <label class="lable-content" for="job_title">Job Title</label>
+                <input id="job_title" name="job_title" type="text" maxlength="50" class="lnput-field" />
+                <div class="error-text" id="err-job_title"></div>
+            </div>
+        </div>
+
+        <div class="field-container">
+            <div class="field-group">
+                <label class="lable-content" for="region">Region</label>
+                <select id="region" name="region" class="selectors">
+                    <option value="">Please select your region</option>
+                    <option value="North America">North America</option>
+                    <option value="Latin America">Latin America</option>
+                    <option value="Asia/Pacific/Japan">Asia/Pacific/Japan</option>
+                    <option value="Europe/Middle East/Africa">Europe/Middle East/Africa</option>
+                </select>
+                <div class="error-text" id="err-region"></div>
+            </div>
+            <div class="field-group">
+                <label class="lable-content" for="expected_monthly_volume">Expected Monthly Volume</label>
+                <select id="expected_monthly_volume" name="expected_monthly_volume" class="selectors">
+                    <option value="">Please select expected monthly volume</option>
+                    <option value="less than 10K transactions/mo">less than 10K transactions/mo</option>
+                    <option value="10-50k transactions/mo">10-50k transactions/mo</option>
+                    <option value="more than 50k transactions/mo">more than 50k transactions/mo</option>
+                </select>
+                <div class="error-text" id="err-expected_monthly_volume"></div>
+            </div>
+        </div>
+
+        <div class="content-container">
+            <input type="checkbox" id="checkbox" name="checkbox" class="input-checkbox" />
+            <div>
+                The <a href="https://www.adobe.com/privacy/policy.html" class="link-content">Adobe family of companies</a>
+                would like to keep you informed about Acrobat Services APIs, which may include contacting you via email.
+                By checking this box, you agree to being contacted via email. Please see our
+                <a target="_blank" href="https://www.adobe.com/privacy/policy.html" class="link-content">Privacy Policy</a>
+                for more details.
+                <div class="error-text" id="err-checkbox"></div>
+            </div>
+        </div>
+
+        <div class="content-container">
+            <div>
+                By clicking Submit, I agree that I have read and accepted the
+                <a target="_blank" href="https://www.adobe.com/content/dam/cc/en/legal/documents/PreRelease_Terms_of_Use.pdf" class="link-content">Terms of Use.</a>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <button id="submit-btn" class="button-content" type="submit">Submit</button>
+        </div>
+
+        <div id="success-message" class="success-message">
+            Thank you! Your information has been successfully submitted.
+        </div>
+    </form>
+
+    <script>
+        (function () {
+            const targetURL = (window.location.host.indexOf("developer.adobe.com") >= 0 || window.location.host.indexOf("adobe.io") >= 0)
+                ? "https://927029-dcpm.adobeioruntime.net/api/v1/web/default/submit"
+                : "https://927029-dcpm-stage.adobeioruntime.net/api/v1/web/default/submitstage";
+
+            function randomHex16() {
+                let s = "";
+                for (let i = 0; i < 16; i++) s += Math.floor(Math.random() * 16).toString(16);
+                return s;
+            }
+
+            document.getElementById("form-data-api-form").addEventListener("submit", async function (e) {
+                e.preventDefault();
+                const submitBtn = document.getElementById("submit-btn");
+                submitBtn.disabled = true;
+                submitBtn.classList.add("btn-disable");
+
+                const emailCheck = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+                const blacklist = /\b(death|kill|murder)\b/;
+
+                const values = {
+                    firstName: document.getElementById("firstName").value.trim(),
+                    lastName: document.getElementById("lastName").value.trim(),
+                    business_email: document.getElementById("business_email").value.trim(),
+                    company_website: document.getElementById("company_website").value.trim(),
+                    phone: document.getElementById("phone").value.trim(),
+                    job_title: document.getElementById("job_title").value.trim(),
+                    region: document.getElementById("region").value,
+                    expected_monthly_volume: document.getElementById("expected_monthly_volume").value,
+                    checkbox: document.getElementById("checkbox").checked
+                };
+
+                const errors = {};
+                errors.firstName = !values.firstName ? "Required *" : blacklist.test(values.firstName) ? "Please avoid inappropriate words" : "";
+                errors.lastName = !values.lastName ? "Required *" : blacklist.test(values.lastName) ? "Please avoid inappropriate words" : "";
+                errors.business_email = !values.business_email ? "Required *" : !emailCheck.test(values.business_email) ? "Email address is not valid" : blacklist.test(values.business_email) ? "Please avoid inappropriate words" : "";
+                errors.company_website = !values.company_website ? "Required *" : blacklist.test(values.company_website) ? "Please avoid inappropriate words" : "";
+                errors.phone = !values.phone ? "Required *" : "";
+                errors.job_title = !values.job_title ? "Required *" : blacklist.test(values.job_title) ? "Please avoid inappropriate words" : "";
+                errors.region = !values.region ? "Required *" : "";
+                errors.expected_monthly_volume = !values.expected_monthly_volume ? "Required *" : "";
+                errors.checkbox = !values.checkbox ? "Required *" : "";
+
+                Object.keys(errors).forEach(k => {
+                    const el = document.getElementById("err-" + k);
+                    if (el) el.textContent = errors[k];
+                });
+
+                const cb = document.getElementById("checkbox");
+                cb.classList.toggle("required-checkbox", !!errors.checkbox);
+
+                if (Object.values(errors).some(Boolean)) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove("btn-disable");
+                    return;
+                }
+
+                try {
+                    const response = await fetch(targetURL, {
+                        method: "POST",
+                        headers: {
+                            Accept: "application/json",
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            ...values,
+                            formType: "pdfServices",
+                            formId: randomHex16()
+                        })
+                    });
+                    if (response.status === 200) {
+                        document.getElementById("success-message").style.display = "block";
+                        document.getElementById("form-data-api-form").reset();
+                    }
+                } catch (err) {
+                    console.error("err", err);
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove("btn-disable");
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
